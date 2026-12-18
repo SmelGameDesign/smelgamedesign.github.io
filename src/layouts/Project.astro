@@ -1,0 +1,19 @@
+---
+// Vorlage für jede Projektseite. Die Angaben kommen aus dem Kopf (Frontmatter) der .md-Datei.
+import Base from './Base.astro';
+const { frontmatter } = Astro.props;
+const f = frontmatter;
+---
+<Base title={f.title} description={f.summary} image={f.image?.endsWith('.svg') ? undefined : f.image}>
+  <p class="muted"><a href="/">← All projects</a></p>
+  <h1>{f.title}</h1>
+  <p>{f.summary}</p>
+  <dl class="facts">
+    <dt>Role</dt><dd>{f.role}</dd>
+    <dt>Tools</dt><dd>{f.tools}</dd>
+    <dt>Timeframe</dt><dd>{f.timeframe}</dd>
+    <dt>Team size</dt><dd>{f.team}</dd>
+    {f.link && (<><dt>Play</dt><dd><a href={f.link}>{f.link}</a></dd></>)}
+  </dl>
+  <slot />
+</Base>

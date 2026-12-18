@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { imprint } from '../data/imprint.mjs';
+---
+<Base title="Imprint" description="Imprint of the Smel game design portfolio.">
+  <h1>Imprint</h1>
+  <p>Disclosure according to § 25 of the Austrian Media Act (MedienG).</p>
+  <dl class="facts">
+    <dt>Media owner and responsible for the content</dt><dd>{imprint.name || '[name missing]'} (“Smel”)</dd>
+    <dt>Place of residence</dt><dd>{imprint.city || '[city missing]'}</dd>
+    <dt>Email</dt><dd><a href={`mailto:${imprint.email}`}>{imprint.email}</a></dd>
+    <dt>Purpose of this website</dt><dd>Personal portfolio: presentation of my own game design, audio and team projects. Nothing is sold here.</dd>
+  </dl>
+  <h2>Copyright</h2>
+  <p>Unless stated otherwise, the games, texts, images and music on this website are my own work, partly created with AI tools as described on the project pages. Please ask before you reuse anything.</p>
+  <p>The games run on the <a href="https://godotengine.org/license/">Godot Engine</a> (MIT license). The Glooming Clouds also includes the <a href="https://dejavu-fonts.github.io/License.html">DejaVu Sans</a> font.</p>
+  <h2>External links</h2>
+  <p>I have no influence on the content of external websites. If a link leads to something unlawful, let me know and I will remove it.</p>
+</Base>

@@ -1,0 +1,47 @@
+---
+// Rahmen für JEDE Seite: Kopf, Menü und Fußzeile stehen nur hier.
+import '../styles/global.css';
+const { title, description = 'Game design portfolio of Smel: systems, reward loops, balancing and adaptive music, with games you can play in the browser.', image = '/images/the-glooming-clouds.png' } = Astro.props;
+const voll = title ? `${title} | Smel` : 'Smel | Game Design Portfolio';
+const path = Astro.url.pathname;
+const menu = [
+  { href: '/', text: 'Projects' },
+  { href: '/about/', text: 'About' },
+  { href: '/contact/', text: 'Contact' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{voll}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <!-- Vorschau, wenn jemand den Link teilt -->
+    <meta property="og:title" content={voll} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="logo" href="/">Smel</a>
+        <nav>
+          {menu.map((m) => (
+            <a href={m.href} aria-current={path === m.href ? 'page' : undefined}>{m.text}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">© {new Date().getFullYear()} Smel · Systems &amp; Gameplay Design · <a href="/imprint/">Imprint</a> · <a href="/privacy/">Privacy</a></div>
+    </footer>
+  </body>
+</html>
