@@ -1,0 +1,8 @@
+Smel Portfolio - Offline-Version
+
+1. Doppelklick auf "Portfolio starten". Der Browser öffnet die Website.
+2. Das schwarze Fenster offen lassen, solange du die Website zeigst.
+3. Zum Beenden das schwarze Fenster schließen.
+
+Auf einem USB-Stick oder anderen Windows-PC: immer den ganzen Ordner kopieren.
+Es wird nichts installiert und nichts ins Internet geladen.

@@ -4,6 +4,7 @@ import '../styles/global.css';
 const { title, description = 'Game design portfolio of Smel: systems, reward loops, balancing and adaptive music, with games you can play in the browser.', image = '/images/the-glooming-clouds.png' } = Astro.props;
 const voll = title ? `${title} | Smel` : 'Smel | Game Design Portfolio';
 const path = Astro.url.pathname;
+const offline = import.meta.env.PUBLIC_OFFLINE === '1'; // Vorführ-Ordner (npm run ordner): ohne Impressum/Datenschutz
 const menu = [
   { href: '/', text: 'Projects' },
   { href: '/about/', text: 'About' },
@@ -41,7 +42,7 @@ const menu = [
       <slot />
     </main>
     <footer>
-      <div class="wrap">© {new Date().getFullYear()} Smel · Systems &amp; Gameplay Design · <a href="/imprint/">Imprint</a> · <a href="/privacy/">Privacy</a></div>
+      <div class="wrap">© {new Date().getFullYear()} Smel · Systems &amp; Gameplay Design{!offline && <> · <a href="/imprint/">Imprint</a> · <a href="/privacy/">Privacy</a></>}</div>
     </footer>
   </body>
 </html>

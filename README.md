@@ -24,3 +24,6 @@
 3. `npm run deploy-build` prüft vorher lokal, ob noch Entwürfe, Platzhalter oder Lücken im Impressum drin sind.
 
 Neue Spielversion: im Spielordner `wd.ps1 web` ausführen und den Inhalt von `wuerfelduell_export/web/` nach `public/play/the-glooming-clouds/` kopieren.
+
+## Offline vorführen
+`npm run ordner` baut `Documents/Smel Portfolio` neu (Doppelklick auf "Portfolio starten", ohne Internet, ohne Impressum/Datenschutz).

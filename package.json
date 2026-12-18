@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "ordner": "node vorfuehren/bauen.mjs",
     "deploy-build": "node pruefen.mjs && astro build",
     "preview": "astro preview"
   },
