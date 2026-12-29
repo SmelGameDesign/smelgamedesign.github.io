@@ -13,8 +13,8 @@ order: 3
 ---
 
 <div class="play-box">
-  <button class="play-btn" onclick="this.parentNode.innerHTML='<iframe src=&quot;/play/the-glooming-clouds/index.html&quot; title=&quot;The Glooming Clouds&quot; allow=&quot;autoplay; fullscreen&quot; allowfullscreen></iframe>'; this.blur();">▶ Play in your browser</button>
-  <p class="muted">About 56 MB, loads only after you click. Best on desktop with a keyboard, with sound. Keys: <strong>arrow keys</strong> choose a card and hit the runes, <strong>Enter</strong> confirms, <strong>Shift</strong> shows card info, <strong>Esc</strong> pauses. The in-game text is in German.</p>
+  <button class="play-btn" onclick="if (matchMedia('(pointer: coarse)').matches) { location.href='/play/the-glooming-clouds/index.html'; return; } this.parentNode.innerHTML='<iframe src=&quot;/play/the-glooming-clouds/index.html&quot; title=&quot;The Glooming Clouds&quot; allow=&quot;autoplay; fullscreen&quot; allowfullscreen></iframe>'; this.blur();">▶ Play in your browser</button>
+  <p class="muted">About 56 MB, loads only after you click. Best with sound. Keys: <strong>arrow keys</strong> choose a card and hit the runes, <strong>Enter</strong> confirms, <strong>Esc</strong> pauses, hovering a card explains it. On a phone it opens full page with touch controls, held sideways. The in-game text is in German.</p>
 </div>
 
 ![The animated title screen: lightning flashes in the clouds](/images/the-glooming-clouds.png)
@@ -32,7 +32,7 @@ The Glooming Clouds is a **boss rush** with a small story. Nox goes on a date wi
 3. **Hit:** the winner deals their total as damage.
 4. **Loot:** after each boss you pick a new card for your deck.
 
-One extra rule makes debuffs worth playing: whatever a debuff takes away from the boss's roll hits the boss as damage too. Before that rule, always playing the biggest number was the best strategy.
+One extra rule makes debuffs worth playing: whatever a debuff takes away from the boss's roll hits the boss as damage too (up to 2 per round). Before that rule, always playing the biggest number was the best strategy.
 
 ## Nine bosses, nine rules
 
@@ -40,17 +40,17 @@ Every boss breaks the core loop in its own way, so each fight asks for a differe
 
 | Boss | Rule | First-try wins |
 |---|---|---|
-| Moss Golem | No special rule, the tutorial fight | 98 % |
-| Ember Lord | If he wins a round, you get −2 in the next one | 64 % |
-| Frost Warden | Always plays face down, so you can never react to her | 39 % |
-| Lightning Demon | Lightning can strike every round, hitting either side | 33 % |
-| Sand Sphinx | Sees your hidden cards | 77 % |
-| Deep Kraken | Heals for half of the damage she deals | 53 % |
-| Iron Colossus | Each of your hits deals 2 less damage | 66 % |
-| Storm Harpy | Blows away one of your dice each round, it gets rerolled | 60 % |
-| The Sorcerer | The card he shows may be an illusion | 32 % |
+| Moss Golem | No special rule, the tutorial fight | 100 % |
+| Ember Lord | If he wins a round, you get −2 in the next one | 73 % |
+| Frost Warden | Always plays face down, so you can never react to her | 53 % |
+| Lightning Demon | Lightning can strike you in every round | 43 % |
+| Sand Sphinx | Sees your hidden cards | 76 % |
+| Deep Kraken | Heals for half of the damage she deals | 46 % |
+| Iron Colossus | Each of your hits deals 2 less damage | 47 % |
+| Storm Harpy | If one of your dice shows a 5 or 6, the wind turns it to a lower number | 38 % |
+| The Sorcerer | The card he shows may be an illusion | 45 % |
 
-I balanced the bosses with a simulation that plays 200 whole runs in about a minute, so I could test a change before playing it. The last column shows its result: how often the simulated player beats a boss on the first try. The final boss is the hardest one in both acts, and the second act starts easier again, because from there you travel as a team of two.
+I balanced the bosses with a simulation that plays 200 whole runs in about a minute, so I could test a change before playing it. The last column shows its result: how often the simulated player beats a boss on the first try. The first act ends with its hardest boss. The second act starts easier again, because from there you travel as a team of two, and its last two bosses are the toughest.
 
 ## Art direction
 

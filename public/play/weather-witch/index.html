@@ -92,7 +92,31 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
+<script>
+// Kopiert das Ergebnis des Tageswetters beim Loslassen (main.gd: prepare_copy, copy_result)
+{
+	let text = '';
+	window.copyState = '';
+	window.armCopy = (t) => { text = t; window.copyState = ''; };
+	window.copyNow = () => {
+		if (!text) return;
+		const t = text;
+		text = '';
+		const old = () => {
+			const area = document.createElement('textarea');
+			area.value = t;
+			document.body.append(area);
+			area.select();
+			window.copyState = document.execCommand('copy') ? 'ok' : 'failed';
+			area.remove();
+			document.getElementById('canvas').focus();
+		};
+		if (!navigator.clipboard) return old();
+		navigator.clipboard.writeText(t).then(() => { window.copyState = 'ok'; }, old);
+	};
+	for (const name of ['touchend', 'mouseup']) window.addEventListener(name, () => window.copyNow(), true);
+}
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -111,7 +135,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5179868,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5196660,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

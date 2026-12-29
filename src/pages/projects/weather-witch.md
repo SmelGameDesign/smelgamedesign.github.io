@@ -13,8 +13,8 @@ order: 1
 ---
 
 <div class="play-box">
-  <button class="play-btn" onclick="this.parentNode.innerHTML='<iframe src=&quot;/play/weather-witch/index.html&quot; title=&quot;Weather Witch&quot; allow=&quot;autoplay; fullscreen&quot; allowfullscreen></iframe>'; this.blur();">▶ Play in your browser</button>
-  <p class="muted">About 45 MB, loads only after you click. Keys: <strong>E</strong> storm, <strong>Q</strong> rain, <strong>R</strong> sunshine. Click the game once so it gets your keyboard.</p>
+  <button class="play-btn" onclick="if (matchMedia('(pointer: coarse)').matches) { location.href='/play/weather-witch/index.html'; return; } this.parentNode.innerHTML='<iframe src=&quot;/play/weather-witch/index.html&quot; title=&quot;Weather Witch&quot; allow=&quot;autoplay; fullscreen&quot; allowfullscreen></iframe>'; this.blur();">▶ Play in your browser</button>
+  <p class="muted">About 45 MB, loads only after you click. Keys: <strong>E</strong> storm, <strong>Q</strong> rain, <strong>R</strong> sunshine. Click the game once so it gets your keyboard. On a phone it opens full page with touch buttons, upright or sideways.</p>
 </div>
 
 <video class="video" controls preload="none" poster="/weather-witch/poster.png" src="/weather-witch/gameplay.mp4"></video>
@@ -50,6 +50,7 @@ When the sun sets, she conjures her coat back by herself. She has 5 lives.
 - Every **30 seconds** a new **stage** starts: bonus coins and +1 life.
 - Up to stage 6 the game speeds up: walking speed up to **2.2×**, weather changes up to **2.6×** as often, and the reaction windows shrink (rain 2.0 s → 0.9 s, storm 1.4 s → 1.1 s).
 - The music speeds up with it (+2 % per stage).
+- **Daily weather:** a second mode with one fixed weather sequence per day, the same for everyone. Your best run of the day can be copied as a short text to compare with friends.
 - At game over you see your stage, your time and your record.
 - A short **tutorial** introduces each kind of weather once and lights up the matching key.
 
