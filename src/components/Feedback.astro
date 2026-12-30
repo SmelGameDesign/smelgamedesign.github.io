@@ -1,0 +1,71 @@
+---
+// Kleiner Chat für privates Feedback. Besucher sehen nur ihre eigenen Nachrichten, bis sie die Seite neu laden
+// (absichtlich nicht gespeichert: am selben Computer soll niemand das Feedback der Person davor lesen).
+import { feedback } from '../data/feedback.mjs';
+const { project } = Astro.props;
+const address = import.meta.env.PUBLIC_OFFLINE === '1' || import.meta.env.DEV ? '/feedback' : feedback.address;
+---
+{address && (
+  <details class="feedback" data-address={address} data-project={project}>
+    <summary>Leave feedback</summary>
+    <ul class="feedback-list" aria-live="polite">
+      <li class="from-smel">What did you like about {project}, and what would you change? Only I can read your message.</li>
+    </ul>
+    <form>
+      <input name="name" maxlength="60" placeholder="Name (optional)" aria-label="Your name (optional)" autocomplete="off" />
+      <input name="website" class="feedback-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="feedback-row">
+        <textarea name="message" rows="2" maxlength="2000" required placeholder="Your message" aria-label={`Your feedback on ${project}`}></textarea>
+        <button type="submit">Send</button>
+      </div>
+      <p class="feedback-error" role="alert" hidden>That didn't go through. Your text is still here, please try again.</p>
+    </form>
+  </details>
+)}
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.feedback')) {
+    const form = box.querySelector('form')!;
+    const list = box.querySelector('ul')!;
+    const text = form.querySelector('textarea')!;
+    const send = form.querySelector('button')!;
+    const error = box.querySelector<HTMLElement>('.feedback-error')!;
+    const add = (who: string, message: string) => {
+      const li = document.createElement('li');
+      li.className = who;
+      li.textContent = message;
+      list.append(li);
+      list.scrollTop = list.scrollHeight;
+    };
+    text.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || e.shiftKey || e.isComposing || matchMedia('(pointer: coarse)').matches) return;
+      e.preventDefault();
+      form.requestSubmit();
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const message = text.value.trim();
+      if (!message || send.disabled) return;
+      send.disabled = true;
+      error.hidden = true;
+      const data = new FormData(form);
+      try {
+        if (!data.get('website')) { // unsichtbares Feld: nur Spam-Programme füllen es aus
+          const r = await fetch(box.dataset.address!, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ project: box.dataset.project, name: String(data.get('name')).trim(), message }),
+          });
+          if (!r.ok) throw new Error(String(r.status));
+        }
+        add('from-you', message);
+        add('from-smel', 'Thank you! Your message has been sent.');
+        text.value = '';
+      } catch {
+        error.hidden = false;
+      }
+      send.disabled = false;
+      text.focus();
+    });
+  }
+</script>

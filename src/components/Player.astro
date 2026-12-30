@@ -1,0 +1,46 @@
+---
+// Spielbares direkt auf der Seite: Bild mit Startknopf, ein Klick lädt das Spiel an derselben Stelle.
+// Am Handy öffnet es sich als eigene Seite. Die Angaben stehen im Kopf der Projekt-.md unter "play".
+import Preview from './Preview.astro';
+const { play, title, image, clip } = Astro.props;
+---
+<div class="player" data-src={play.src} data-title={title}>
+  <a class="player-start" href={play.src}>
+    <Preview image={image} clip={clip} />
+    <span class:list={['play-btn', play.spot && 'in-frame']} style={play.spot && `left:${play.spot[0]}%;top:${play.spot[1]}%`}>▶ {play.label}</span>
+  </a>
+  <div class="player-bar">
+    <p class="muted" set:html={play.help} />
+    <button type="button" class="player-close" hidden>✕ Close</button>
+  </div>
+</div>
+
+<script>
+  const players = [...document.querySelectorAll<HTMLElement>('.player[data-src]')];
+  const close = (p: HTMLElement) => {
+    p.querySelector('iframe')?.remove();
+    p.querySelector<HTMLElement>('.player-start')!.hidden = false;
+    p.querySelector<HTMLElement>('.player-close')!.hidden = true;
+  };
+  document.addEventListener('play', (e) => { if (!(e.target as HTMLElement).matches('.clip')) players.forEach(close); }, true); // Trailer oder Hörprobe gestartet: Spiel schließen
+  document.addEventListener('stop-media', () => players.forEach(close)); // anderes Projekt gewählt
+  for (const p of players) {
+    const start = p.querySelector<HTMLElement>('.player-start')!;
+    const x = p.querySelector<HTMLElement>('.player-close')!;
+    start.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || matchMedia('(pointer: coarse)').matches) return; // Handy: normaler Link
+      e.preventDefault();
+      players.forEach(close); // immer nur eins gleichzeitig, sonst spielt die Musik doppelt
+      document.querySelectorAll<HTMLMediaElement>('audio, video:not(.clip)').forEach((a) => a.pause());
+      const f = document.createElement('iframe');
+      f.src = p.dataset.src!;
+      f.title = p.dataset.title!;
+      f.allow = 'autoplay; fullscreen';
+      f.onload = () => f.contentWindow?.focus(); // Tasten gehen sofort ans Spiel
+      start.hidden = true;
+      x.hidden = false;
+      p.prepend(f);
+    });
+    x.addEventListener('click', () => { close(p); start.focus(); });
+  }
+</script>

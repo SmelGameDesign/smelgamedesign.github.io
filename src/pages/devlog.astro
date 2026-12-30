@@ -1,0 +1,24 @@
+---
+// Devlog: ein Eintrag pro Woche aus src/devlog/ (Vorlage: _vorlage.md). Neueste Woche oben und offen, ältere zugeklappt.
+import Base from '../layouts/Base.astro';
+const entries = Object.entries(import.meta.glob('../devlog/*.md', { eager: true }))
+  .filter(([file]) => !file.split('/').pop().startsWith('_'))
+  .map(([file, e]) => ({ ...e.frontmatter, Content: e.Content, id: file.split('/').pop().replace('.md', '') }))
+  .sort((a, b) => b.id.localeCompare(a.id));
+const names = Object.fromEntries(Object.values(import.meta.glob('./projects/*.md', { eager: true }))
+  .map((p) => [p.url.split('/').filter(Boolean).pop(), p.frontmatter.short ?? p.frontmatter.title]));
+const day = (id) => new Date(id + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Devlog" description="Weekly devlog of Smel: what I worked on, what changed and what comes next.">
+  <h1>Devlog</h1>
+  <p class="muted">What I worked on, week by week.</p>
+  {entries.map((e, i) => (
+    <details class="log" id={`week-${e.id}`} open={i === 0}>
+      <summary><span class="muted">Week of {day(e.id)}</span><strong>{e.title}</strong></summary>
+      <div class="log-text">
+        <e.Content />
+        {e.projects && <div class="tags">{e.projects.map((p) => <a class="tag" href={`/projects/${p}/`}>{names[p] ?? p}</a>)}</div>}
+      </div>
+    </details>
+  ))}
+</Base>

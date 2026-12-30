@@ -13,9 +13,31 @@ Write-Host ''
 Write-Host "  Smel Portfolio laeuft: http://localhost:$port/"
 Write-Host '  Dieses Fenster offen lassen. Zum Beenden einfach schliessen.'
 if (-not $env:PORTFOLIO_OHNE_BROWSER) { Start-Process "http://localhost:$port/" }
+# Feedback-Chat der Website: haengt die Nachricht an Feedback\feedback.txt an (liegt neben "website", ist also nicht abrufbar)
+function Save-Feedback($q) {
+  if ($q.Headers['Origin'] -ne "http://localhost:$port") { return 403 }
+  if ($q.ContentLength64 -lt 1 -or $q.ContentLength64 -gt 20000) { return 413 }
+  $leser = New-Object IO.StreamReader($q.InputStream, [Text.Encoding]::UTF8)
+  $d = $leser.ReadToEnd() | ConvertFrom-Json
+  $text = "$($d.message)".Trim()
+  if (-not $text) { return 400 }
+  $von = ("$($d.name)" -replace '\s+', ' ').Trim()
+  if (-not $von) { $von = 'ohne Namen' }
+  $projekt = "$($d.project)" -replace '\s+', ' '
+  $ordner = Join-Path $PSScriptRoot 'Feedback'
+  [void][IO.Directory]::CreateDirectory($ordner)
+  $eintrag = "$(Get-Date -Format 'dd.MM.yyyy HH:mm')  |  $projekt  |  $von`r`n    " + ($text -replace '\r?\n', "`r`n    ") + "`r`n`r`n"
+  [IO.File]::AppendAllText((Join-Path $ordner 'feedback.txt'), $eintrag, (New-Object Text.UTF8Encoding($true)))
+  return 204
+}
 while ($l.IsListening) {
   $c = $l.GetContext(); $q = $c.Request; $r = $c.Response
   try {
+    if ($q.HttpMethod -eq 'POST') {
+      $r.StatusCode = 500
+      if ($q.Url.AbsolutePath -eq '/feedback') { $r.StatusCode = Save-Feedback $q } else { $r.StatusCode = 404 }
+      continue
+    }
     $f = [IO.Path]::GetFullPath((Join-Path $root ([Uri]::UnescapeDataString($q.Url.AbsolutePath).TrimStart('/'))))
     if (-not $f.StartsWith($root)) { $f = $root + '\404.html' }
     if ([IO.Directory]::Exists($f)) { $f = Join-Path $f 'index.html' }

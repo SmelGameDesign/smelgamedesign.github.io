@@ -1,18 +1,20 @@
 ---
 // Rahmen für JEDE Seite: Kopf, Menü und Fußzeile stehen nur hier.
 import '../styles/global.css';
-const { title, description = 'Game design portfolio of Smel: systems, reward loops, balancing and adaptive music, with games you can play in the browser.', image = '/images/the-glooming-clouds.png' } = Astro.props;
+import Backdrop from '../components/Backdrop.astro';
+const { title, description = 'Game design portfolio of Smel: systems, reward loops, balancing and adaptive music, with games you can play in the browser.', image = '/images/the-glooming-clouds.png', wide = false, scene, accent, backdrop } = Astro.props;
 const voll = title ? `${title} | Smel` : 'Smel | Game Design Portfolio';
 const path = Astro.url.pathname;
 const offline = import.meta.env.PUBLIC_OFFLINE === '1'; // Vorführ-Ordner (npm run ordner): ohne Impressum/Datenschutz
 const menu = [
   { href: '/', text: 'Projects' },
+  { href: '/devlog/', text: 'Devlog' },
   { href: '/about/', text: 'About' },
   { href: '/contact/', text: 'Contact' },
 ];
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" style={accent && `--accent:${accent}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,7 +29,8 @@ const menu = [
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  <body class={wide ? 'wide-page' : undefined}>
+    <Backdrop image={backdrop} scene={scene} />
     <header>
       <div class="wrap">
         <a class="logo" href="/">Smel</a>

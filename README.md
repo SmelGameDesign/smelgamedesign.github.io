@@ -11,6 +11,7 @@
 - `src/styles/global.css`: Farben und Aussehen
 - `src/pages/index.astro`: Startseite (`/`)
 - `src/pages/about.astro`: About-Seite (`/about/`)
+- `src/pages/devlog.astro`: Devlog (`/devlog/`), ein Eintrag pro Woche als Datei in `src/devlog/` (Vorlage `_vorlage.md`)
 - `src/pages/contact.astro`: Kontakt-Seite (`/contact/`)
 - `src/pages/projects/*.md`: eine Datei pro Projekt (`/projects/<dateiname>/`). Neues Projekt = Datei kopieren und Text ändern.
 - `public/images/`: Screenshots hier ablegen (Name wie bei `image:` im Projekt)

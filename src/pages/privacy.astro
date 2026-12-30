@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { imprint } from '../data/imprint.mjs';
+import { feedback } from '../data/feedback.mjs';
 ---
 <Base title="Privacy" description="Privacy policy of the Smel game design portfolio.">
   <h1>Privacy policy</h1>
@@ -13,6 +14,10 @@ import { imprint } from '../data/imprint.mjs';
   <p>The games only load after you click the play button. They save your progress and settings in the storage of your own browser. This data stays on your device and is never sent to me. You can delete it at any time by clearing the website data in your browser.</p>
   <h2>Contact by email</h2>
   <p>If you write to me, I use your email address and your message only to answer you (Art. 6 (1) (b) or (f) GDPR) and delete them when they are no longer needed. My mailbox is provided by Google (Gmail).</p>
+  {feedback.address && (<>
+    <h2>Feedback on projects</h2>
+    <p>If you send feedback below a project, I receive your message, the project and the name you enter (optional). I use it only to improve my projects (legitimate interest, Art. 6 (1) (f) GDPR), never publish it, and delete it when it is no longer needed. The message is delivered by {feedback.provider}, which also receives your IP address.</p>
+  </>)}
   <h2>Your rights</h2>
   <p>You have the right to access, rectification, erasure, restriction of processing, data portability and objection. Just send me an email. You can also lodge a complaint with the <a href="https://www.dsb.gv.at/">Austrian Data Protection Authority</a>.</p>
   <p class="muted">Last updated: December 2026</p>

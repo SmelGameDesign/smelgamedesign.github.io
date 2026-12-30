@@ -1,19 +1,88 @@
 ---
 // Vorlage für jede Projektseite. Die Angaben kommen aus dem Kopf (Frontmatter) der .md-Datei.
+// Jede "## Überschrift" im Text wird im Browser zu einem Reiter.
 import Base from './Base.astro';
+import Player from '../components/Player.astro';
+import Trailer from '../components/Trailer.astro';
+import Feedback from '../components/Feedback.astro';
 const { frontmatter } = Astro.props;
 const f = frontmatter;
+const id = Astro.url.pathname.split('/').filter(Boolean).pop()?.replace('.html', '');
 ---
-<Base title={f.title} description={f.summary} image={f.image?.endsWith('.svg') ? undefined : f.image}>
-  <p class="muted"><a href="/">← All projects</a></p>
+<Base title={f.title} description={f.summary} image={f.image?.endsWith('.svg') ? undefined : f.image} backdrop={f.image} scene={f.scene} accent={f.accent}>
+  <p class="muted"><a href={`/#${id}`}>← All projects</a></p>
   <h1>{f.title}</h1>
   <p>{f.summary}</p>
+  {f.play && <Player play={f.play} title={f.title} image={f.image} clip={f.clip} />}
+  {f.trailer && <Trailer src={f.trailer} title={f.title} image={f.image} clip={f.clip} />}
+  <h2 id="workflow">Workflow</h2>
   <dl class="facts">
-    <dt>Role</dt><dd>{f.role}</dd>
-    <dt>Tools</dt><dd>{f.tools}</dd>
-    <dt>Timeframe</dt><dd>{f.timeframe}</dd>
-    <dt>Team size</dt><dd>{f.team}</dd>
-    {f.link && (<><dt>Play</dt><dd><a href={f.link}>{f.link}</a></dd></>)}
+    <div class="wide"><dt>Role</dt><dd>{f.role}</dd></div>
+    <div><dt>Tools</dt><dd>{f.tools}</dd></div>
+    <div><dt>Timeframe</dt><dd>{f.timeframe}</dd></div>
+    <div><dt>Team size</dt><dd>{f.team}</dd></div>
+    {f.link && (<div><dt>Play</dt><dd><a href={f.link}>{f.link}</a></dd></div>)}
   </dl>
-  <slot />
+  {f.question && (
+    <div class="question">
+      <h3>Working with AI</h3>
+      <p><strong>My question:</strong> {f.question}</p>
+      <p><strong>My answer:</strong> {f.answer}</p>
+    </div>
+  )}
+  <div class="sections"><slot /></div>
+  <Feedback project={f.title} />
 </Base>
+
+<script>
+  // Baut aus den h2-Abschnitten Reiter. Ohne JavaScript bleibt der Text einfach untereinander stehen.
+  const box = document.querySelector<HTMLElement>('.sections')!;
+  const parts: { title: string; id: string; panel: HTMLElement }[] = [];
+  const intro: Node[] = [];
+  for (const n of [...box.childNodes]) {
+    if (n instanceof HTMLElement && n.tagName === 'H2') {
+      const panel = document.createElement('section');
+      parts.push({ title: n.textContent!, id: n.id, panel });
+      n.removeAttribute('id');
+      panel.append(n);
+    } else if (parts.length) parts[parts.length - 1].panel.append(n);
+    else intro.push(n);
+  }
+  if (parts.length > 1) {
+    parts[0].panel.querySelector('h2')!.after(...intro);
+    const bar = document.createElement('div');
+    bar.className = 'tabs';
+    bar.setAttribute('role', 'tablist');
+    bar.setAttribute('aria-label', 'Sections');
+    const tabs = parts.map((p, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'tab-' + p.id;
+      b.textContent = p.title;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-controls', p.id);
+      p.panel.id = p.id;
+      p.panel.setAttribute('role', 'tabpanel');
+      p.panel.setAttribute('aria-labelledby', b.id);
+      b.addEventListener('click', () => { select(i); history.replaceState(null, '', '#' + p.id); });
+      return b;
+    });
+    const select = (i: number) => {
+      tabs.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+      parts.forEach((p, k) => {
+        p.panel.hidden = k !== i;
+        if (k !== i) p.panel.querySelectorAll<HTMLMediaElement>('audio, video').forEach((m) => m.pause());
+      });
+    };
+    bar.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      const i = (tabs.indexOf(document.activeElement as HTMLButtonElement) + d + tabs.length) % tabs.length;
+      select(i);
+      tabs[i].focus();
+    });
+    bar.append(...tabs);
+    box.replaceChildren(bar, ...parts.map((p) => p.panel));
+    select(Math.max(0, parts.findIndex((p) => '#' + p.id === location.hash)));
+  }
+</script>

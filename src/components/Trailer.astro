@@ -1,0 +1,35 @@
+---
+// Trailer: bewegte Vorschau mit Knopf, ein Klick startet den Film mit Ton. Die Angabe steht im Kopf der Projekt-.md unter "trailer".
+import Preview from './Preview.astro';
+const { src, title, image, clip } = Astro.props;
+---
+<div class="player trailer-box">
+  <a class="player-start" href={src}>
+    <Preview image={image} clip={clip} />
+    <span class="play-btn">▶ Watch the trailer</span>
+  </a>
+  <video class="trailer" controls playsinline preload="none" src={src} aria-label={`Trailer: ${title}`} hidden></video>
+</div>
+
+<script>
+  const media = () => document.querySelectorAll<HTMLMediaElement>('audio, video:not(.clip)');
+  // Immer nur ein Video oder Ton gleichzeitig (die stummen Vorschauen zählen nicht)
+  document.addEventListener('play', (e) => {
+    if ((e.target as HTMLElement).matches('.clip')) return;
+    media().forEach((m) => { if (m !== e.target) m.pause(); });
+  }, true);
+  document.addEventListener('stop-media', () => media().forEach((m) => m.pause()));
+  for (const box of document.querySelectorAll<HTMLElement>('.trailer-box')) {
+    const start = box.querySelector<HTMLElement>('.player-start')!;
+    const video = box.querySelector<HTMLVideoElement>('.trailer')!;
+    const back = () => { video.hidden = true; start.hidden = false; };
+    start.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      start.hidden = true; video.hidden = false;
+      video.play(); video.focus();
+    });
+    video.addEventListener('ended', () => { if (document.fullscreenElement) document.exitFullscreen(); back(); });
+    document.addEventListener('stop-media', back);
+  }
+</script>

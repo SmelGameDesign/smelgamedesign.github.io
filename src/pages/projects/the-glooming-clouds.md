@@ -1,6 +1,8 @@
 ---
 layout: ../../layouts/Project.astro
 title: The Glooming Clouds
+question: "Are more complex games possible with AI, with a card system, an inventory and a story mode?"
+answer: "Yes, but the hardest part was a clear and consistent system. Fighting against the computer, I also kept noticing that the enemy cards were not well balanced, so it took many iterations."
 summary: A dark fantasy boss rush. Cards bend your dice, the higher number wins and deals its value as damage. Two acts, nine bosses, each with its own rule.
 role: Solo project. Game direction, feature planning, bug analysis, combat rules, story, systems design, balancing, art direction, voice recordings (implementation and asset processing AI-assisted, character art generated with Gemini)
 tools: Godot 4 (GDScript), Gemini (image generation), REAPER, Python
@@ -8,35 +10,70 @@ timeframe: December 2026 (about 10 hours)
 team: "1"
 link: ""
 image: /images/the-glooming-clouds.png
+scene: embers
+accent: '#ffa552'
+clip: /clips/the-glooming-clouds.mp4
 tags: [Boss Rush, Dice & Cards, Systems Design, Godot]
 order: 3
+play:
+  src: /play/the-glooming-clouds/index.html
+  label: Play
+  spot: [15.3, 70.5] # Mitte des Knopfs im gemalten Rahmen (Prozent des Bildes)
+  help: 'About 56 MB, best with sound. Keys: <strong>arrow keys</strong> choose a card and hit the runes, <strong>Enter</strong> confirms, <strong>Esc</strong> pauses, hovering a card explains it. On a phone it opens full page with touch controls, held sideways. In English or German, you can switch it in the settings.'
 ---
-
-<div class="play-box">
-  <button class="play-btn" onclick="if (matchMedia('(pointer: coarse)').matches) { location.href='/play/the-glooming-clouds/index.html'; return; } this.parentNode.innerHTML='<iframe src=&quot;/play/the-glooming-clouds/index.html&quot; title=&quot;The Glooming Clouds&quot; allow=&quot;autoplay; fullscreen&quot; allowfullscreen></iframe>'; this.blur();">▶ Play in your browser</button>
-  <p class="muted">About 56 MB, loads only after you click. Best with sound. Keys: <strong>arrow keys</strong> choose a card and hit the runes, <strong>Enter</strong> confirms, <strong>Esc</strong> pauses, hovering a card explains it. On a phone it opens full page with touch controls, held sideways. The in-game text is in German.</p>
-</div>
-
-![The animated title screen: lightning flashes in the clouds](/images/the-glooming-clouds.png)
 
 ## The game
 
-The Glooming Clouds is a **boss rush** with a small story. Nox goes on a date with Volta, a sorcerer kidnaps her, and Nox fights his way across the map to get her back. In the second act, the two of them travel together.
-
-![A fight against the Iron Colossus in the forge arena](/images/the-glooming-clouds/act2-fight.png)
-
-## Core loop
+A **boss rush** with a small story: a sorcerer kidnaps Volta, and Nox fights his way across the map to get her back. In the second act they travel together.
 
 1. **Pick a card:** a buff raises your own dice, a debuff lowers the boss's dice.
-2. **Roll:** both sides roll. The higher total wins the round.
-3. **Hit:** the winner deals their total as damage.
+2. **Hit the runes:** the more you hit in time, the higher the minimum of your dice.
+3. **Roll:** the higher total wins the round and is dealt as damage.
 4. **Loot:** after each boss you pick a new card for your deck.
 
-One extra rule makes debuffs worth playing: whatever a debuff takes away from the boss's roll hits the boss as damage too (up to 2 per round). Before that rule, always playing the biggest number was the best strategy.
+<div class="gallery">
+  <img src="/images/the-glooming-clouds/before-fight.png" alt="The screen before a fight: both sides with life, special rule and cards, the boss only as a silhouette" />
+  <img src="/images/the-glooming-clouds/runes.png" alt="A rune lights up and shows which arrow key to press" />
+</div>
 
-## Nine bosses, nine rules
+## How one rule changed
 
-Every boss breaks the core loop in its own way, so each fight asks for a different plan:
+**The problem:** playing the biggest number was always the best strategy. Debuffs, the cards that lower the boss's roll, were worthless.
+
+**The change:** whatever a debuff takes away from a roll now also hits that fighter as damage, no matter who wins the round. I simulated 300 fights with the starting deck to see what it does:
+
+| Boss | Wins before | Wins after |
+|---|---|---|
+| Moss Golem | 98 % | 100 % |
+| Ember Lord | 33 % | 43 % |
+| Frost Warden | 8 % | 7 % |
+
+Fights also got about 1 to 1.5 rounds shorter.
+
+**Too much of it:** a week later, pure debuff decks were clearly ahead of pure buff decks. So I tested several versions and chose a limit of 2 damage per round:
+
+| Version of the rule | Only debuffs | Only buffs |
+|---|---|---|
+| No limit | 92 % | 66 % |
+| **At most 2 damage per round** | **91 %** | **77 %** |
+| Without the rule | 90 % | 82 % |
+
+The last row shows that the rule was not the only reason: by then, debuff decks were ahead even without it. All numbers come from the version of that day, so they don't match today's boss table.
+
+<div class="gallery">
+  <figure>
+    <img src="/images/the-glooming-clouds/greybox.png" alt="Early version of a fight: a blue and a green box instead of characters, with the first cards" />
+    <figcaption>Two days before the change: the rules tested with plain boxes, still in German.</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/the-glooming-clouds/act2-fight.png" alt="The finished game: a fight in the forge arena" />
+    <figcaption>The game today.</figcaption>
+  </figure>
+</div>
+
+## Bosses
+
+Every boss breaks the rules in its own way, so each fight asks for a different plan:
 
 | Boss | Rule | First-try wins |
 |---|---|---|
@@ -50,25 +87,22 @@ Every boss breaks the core loop in its own way, so each fight asks for a differe
 | Storm Harpy | If one of your dice shows a 5 or 6, the wind turns it to a lower number | 38 % |
 | The Sorcerer | The card he shows may be an illusion | 45 % |
 
-I balanced the bosses with a simulation that plays 200 whole runs in about a minute, so I could test a change before playing it. The last column shows its result: how often the simulated player beats a boss on the first try. The first act ends with its hardest boss. The second act starts easier again, because from there you travel as a team of two, and its last two bosses are the toughest.
+The last column comes from a simulation that plays 200 whole runs in about a minute. It let me test a change before playing it. Act 2 starts easier again, because from there you travel as a team of two.
 
-## Art direction
+## Art & sound
 
-The rule for the whole game: **the world is dark and calm, only characters and magic glow, each in one color of its own.** Each color means only one character, the cards take the color of their owner, and loot is always gold. I wrote this down in an art bible, together with fixed pixel sizes and prompt templates for the image generator.
+**The world is dark and calm, only characters and magic glow, each in one color of its own.** Cards take the color of their owner, and loot is always gold. An art bible with fixed pixel sizes and prompt templates keeps it consistent.
 
 ![All characters of the game, heroes and bosses](/images/the-glooming-clouds/cast.png)
 
-![The travel map of act 2, every place reveals its whole biome](/images/the-glooming-clouds/map-act2.png)
+<div class="gallery">
+  <img src="/images/the-glooming-clouds/map-act2.png" alt="The travel map of act 2, every place reveals its whole biome" />
+  <img src="/images/the-glooming-clouds/camp.png" alt="The camp after a fight: Nox and Volta by the fire, three cards to choose from" />
+  <img src="/images/the-glooming-clouds/phone-card.png" alt="Phone version: a tapped card shows what it does" />
+  <img src="/images/the-glooming-clouds/phone-runes.png" alt="Phone version: four big arrow buttons for the runes" />
+</div>
 
-## The camp
-
-After each fight you pick a new card at a campfire. In the first act the hero sits there alone. Once Volta is rescued, both of them sit by the fire. The flame, the sparks and the light on the characters are drawn live by a shader.
-
-![The camp after a fight: Nox and Volta by the fire, three cards to choose from](/images/the-glooming-clouds/camp.png)
-
-## Sound
-
-Each boss has its own variation of the fight music. Whenever no boss is around, a calm piano theme plays instead. The characters make sounds (groans, laughs, no spoken lines), which I recorded myself and then processed to fit each character.
+Each boss has its own variation of the fight music. I recorded the groans and laughs of the characters myself.
 
 <div class="audio-list">
   <figure>
@@ -85,15 +119,11 @@ Each boss has its own variation of the fight music. Whenever no boss is around, 
   </figure>
 </div>
 
-## Design decisions
+## Decisions & lessons
 
-- **From luck to skill:** the game started as a competitive idea, but plain dice rolls had too little dynamic and the numbers felt too random. So I designed a system where good reaction time gives you better numbers. Now you need skill and attention to win, not just luck.
-- **Reading the opponent:** it was important to me that you can read what the opponent is doing and react to it.
-- **A story mode to show the mechanic:** I'm sure the game also has potential as a multiplayer game. To present the mechanic, I built a story mode around it.
-- **A new art style:** I wanted a different look than in my previous game. I searched for a character that spoke to me, and from that main character I created a whole world in Gemini, using references to keep it consistent.
-- **Inventory and progression:** an inventory lets you see your own progress and develop new strategies. It fits the story mode well, because you keep unlocking better cards. I think the mechanic could even be turned into a roguelike.
-- **Black playable characters:** the playable characters are kept completely black, so every player can form their own picture of them.
+- **From luck to skill:** plain dice rolls felt too random. Now good reaction time gives you better numbers, so you win with skill and attention, not just luck.
+- **Reading the opponent:** you can see what the opponent is doing and react to it.
+- **Story mode and inventory:** the story presents the mechanic, and the inventory shows your progress and lets you try new strategies. I also see potential for multiplayer or a roguelike.
+- **Black playable characters:** every player can form their own picture of them.
 
-## What I learned / what I'd change
-
-The most important thing I learned was to write a design bible early. With art from Gemini and code from Claude Code, the bible is what keeps the look, the rules and the story consistent. It wasn't easy, but the game turned out fun and even has a small storyline across two acts.
+**What I learned:** write a design bible early. With art from Gemini and code from Claude Code, it is what keeps the look, the rules and the story consistent.

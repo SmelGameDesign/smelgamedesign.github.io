@@ -4,5 +4,9 @@ Smel Portfolio - Offline-Version
 2. Das schwarze Fenster offen lassen, solange du die Website zeigst.
 3. Zum Beenden das schwarze Fenster schließen.
 
+Feedback: Was Besucher bei einem Projekt schreiben, steht in Feedback\feedback.txt.
+Nur du siehst es, die Website zeigt es nicht an. Gibst du den Ordner weiter,
+lösche vorher den Unterordner "Feedback".
+
 Auf einem USB-Stick oder anderen Windows-PC: immer den ganzen Ordner kopieren.
 Es wird nichts installiert und nichts ins Internet geladen.

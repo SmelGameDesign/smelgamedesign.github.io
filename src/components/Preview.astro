@@ -1,0 +1,23 @@
+---
+// Bild auf der Bühne. Gibt es einen kurzen stummen Clip, läuft er, sobald er zu sehen ist. Sonst fährt das Bild ganz langsam heran.
+const { image, clip } = Astro.props;
+---
+<span class:list={['preview', !clip && 'drift']}>
+  <img src={image} alt="" />
+  {clip && <video class="clip" muted loop playsinline preload="none" data-src={clip} tabindex="-1" aria-hidden="true"></video>}
+</span>
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((list) => {
+      for (const { target, isIntersecting } of list) {
+        const v = target as HTMLVideoElement;
+        if (!isIntersecting) { v.pause(); continue; }
+        if (!v.src) { v.src = v.dataset.src!; v.addEventListener('playing', () => v.classList.add('on'), { once: true }); }
+        v.muted = true;
+        v.play().catch(() => {}); // z. B. Stromsparmodus: dann bleibt das Bild
+      }
+    }, { threshold: .1 });
+    document.querySelectorAll('video.clip').forEach((v) => io.observe(v));
+  }
+</script>
