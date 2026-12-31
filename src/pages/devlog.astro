@@ -22,3 +22,25 @@ const day = (id) => new Date(id + 'T12:00:00Z').toLocaleDateString('en-GB', { da
     </details>
   ))}
 </Base>
+
+<script>
+  // Kurze stumme Schleifen (class="loop") laufen, solange sie zu sehen sind. Antippen hält sie an.
+  // Darf nichts von selbst laufen (weniger Bewegung, Stromsparmodus), erscheint die Bedienleiste.
+  const loops = document.querySelectorAll<HTMLVideoElement>('video.loop');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((list) => {
+    for (const { target, isIntersecting } of list) {
+      const v = target as HTMLVideoElement;
+      if (!isIntersecting) v.pause();
+      else if (!v.dataset.stopped) v.play().catch((e) => { if (e.name === 'NotAllowedError') v.controls = true; });
+    }
+  }, { threshold: .3 });
+  for (const v of loops) {
+    if (still) { v.controls = true; continue; }
+    io.observe(v);
+    if (!v.controls) v.addEventListener('click', () => {
+      if (v.controls) return;
+      if (v.paused) { delete v.dataset.stopped; v.play(); } else { v.dataset.stopped = '1'; v.pause(); }
+    });
+  }
+</script>
