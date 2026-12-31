@@ -3,10 +3,12 @@
 // (absichtlich nicht gespeichert: am selben Computer soll niemand das Feedback der Person davor lesen).
 import { feedback } from '../data/feedback.mjs';
 const { project } = Astro.props;
-const address = import.meta.env.PUBLIC_OFFLINE === '1' || import.meta.env.DEV ? '/feedback' : feedback.address;
+const local = import.meta.env.PUBLIC_OFFLINE === '1' || import.meta.env.DEV;
+const address = local ? '/feedback' : feedback.address;
+const key = local ? undefined : feedback.key;
 ---
 {address && (
-  <details class="feedback" data-address={address} data-project={project}>
+  <details class="feedback" data-address={address} data-key={key} data-project={project}>
     <summary>Leave feedback</summary>
     <ul class="feedback-list" aria-live="polite">
       <li class="from-smel">What did you like about {project}, and what would you change? Only I can read your message.</li>
@@ -51,12 +53,16 @@ const address = import.meta.env.PUBLIC_OFFLINE === '1' || import.meta.env.DEV ? 
       const data = new FormData(form);
       try {
         if (!data.get('website')) { // unsichtbares Feld: nur Spam-Programme füllen es aus
-          const r = await fetch(box.dataset.address!, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ project: box.dataset.project, name: String(data.get('name')).trim(), message }),
-          });
-          if (!r.ok) throw new Error(String(r.status));
+          const { address, key, project } = box.dataset;
+          const name = String(data.get('name')).trim();
+          let body: string | FormData = JSON.stringify({ project, name, message });
+          if (key) { // Web3Forms: FormData, damit der Browser keine Vorab-Anfrage (CORS) schickt
+            body = new FormData();
+            const fields = { access_key: key, subject: `Portfolio feedback: ${project}`, from_name: 'Smel Portfolio', project: project!, name: name || 'Anonymous', message };
+            for (const [k, v] of Object.entries(fields)) body.append(k, v);
+          }
+          const r = await fetch(address!, { method: 'POST', body });
+          if (!r.ok || (key && !(await r.json()).success)) throw new Error(String(r.status));
         }
         add('from-you', message);
         add('from-smel', 'Thank you! Your message has been sent.');

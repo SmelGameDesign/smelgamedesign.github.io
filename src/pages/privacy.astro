@@ -16,7 +16,8 @@ import { feedback } from '../data/feedback.mjs';
   <p>If you write to me, I use your email address and your message only to answer you (Art. 6 (1) (b) or (f) GDPR) and delete them when they are no longer needed. My mailbox is provided by Google (Gmail).</p>
   {feedback.address && (<>
     <h2>Feedback on projects</h2>
-    <p>If you send feedback below a project, I receive your message, the project and the name you enter (optional). I use it only to improve my projects (legitimate interest, Art. 6 (1) (f) GDPR), never publish it, and delete it when it is no longer needed. The message is delivered by {feedback.provider}, which also receives your IP address.</p>
+    <p>If you send feedback below a project, I receive your message, the project and the name you enter (optional). I use it only to improve my projects (legitimate interest, Art. 6 (1) (f) GDPR), never publish it, and delete it from my mailbox when it is no longer needed.</p>
+    <p>The message is delivered to me by email through {feedback.provider}, a service of Web3Creative (India) that uses servers in the USA. Your browser only contacts {feedback.provider} when you press "Send". {feedback.provider} then receives and stores your message and may also store your IP address, browser type, the time and the page you sent it from, by default for up to three years. Details are in the <a href="https://web3forms.com/privacy">{feedback.provider} privacy policy</a>. Please don't include sensitive information in your message.</p>
   </>)}
   <h2>Your rights</h2>
   <p>You have the right to access, rectification, erasure, restriction of processing, data portability and objection. Just send me an email. You can also lodge a complaint with the <a href="https://www.dsb.gv.at/">Austrian Data Protection Authority</a>.</p>
