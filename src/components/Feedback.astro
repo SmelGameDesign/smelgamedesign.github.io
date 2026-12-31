@@ -21,17 +21,20 @@ const key = local ? undefined : feedback.key;
         <button type="submit">Send</button>
       </div>
       <p class="feedback-error" role="alert" hidden>That didn't go through. Your text is still here, please try again.</p>
+      <p class="feedback-error feedback-rude" role="alert" hidden>Please keep it friendly and rephrase your message. Honest criticism is always welcome.</p>
     </form>
   </details>
 )}
 
 <script>
+  import { isRude } from '../data/wortfilter.mjs';
   for (const box of document.querySelectorAll<HTMLElement>('.feedback')) {
     const form = box.querySelector('form')!;
     const list = box.querySelector('ul')!;
     const text = form.querySelector('textarea')!;
     const send = form.querySelector('button')!;
     const error = box.querySelector<HTMLElement>('.feedback-error')!;
+    const rude = box.querySelector<HTMLElement>('.feedback-rude')!;
     const add = (who: string, message: string) => {
       const li = document.createElement('li');
       li.className = who;
@@ -48,9 +51,11 @@ const key = local ? undefined : feedback.key;
       e.preventDefault();
       const message = text.value.trim();
       if (!message || send.disabled) return;
-      send.disabled = true;
-      error.hidden = true;
       const data = new FormData(form);
+      error.hidden = true;
+      rude.hidden = !isRude(message) && !isRude(String(data.get('name')));
+      if (!rude.hidden) return; // nichts senden, der Text bleibt stehen
+      send.disabled = true;
       try {
         if (!data.get('website')) { // unsichtbares Feld: nur Spam-Programme füllen es aus
           const { address, key, project } = box.dataset;
