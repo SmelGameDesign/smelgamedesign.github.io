@@ -1,20 +1,23 @@
 ---
 // Startseite: links die Liste aller Projekte aus src/pages/projects/, rechts die Bühne mit dem gewählten Projekt.
+// Ohne Auswahl läuft dort die Startanimation (Welcome.astro).
 // Spiele und Trailer starten direkt dort. "Workflow" führt zur Projektseite mit allem über die Arbeit.
 import Base from '../layouts/Base.astro';
 import Player from '../components/Player.astro';
 import Trailer from '../components/Trailer.astro';
+import Welcome from '../components/Welcome.astro';
 import Feedback from '../components/Feedback.astro';
 const files = Object.values(import.meta.glob('./projects/*.md', { eager: true }));
 const projects = files
   .sort((a, b) => (a.frontmatter.order ?? 99) - (b.frontmatter.order ?? 99))
   .map((p) => ({ ...p.frontmatter, url: p.url, id: p.url.split('/').filter(Boolean).pop() }));
 const groups = [
-  { heading: 'Try it', items: projects.filter((p) => p.play) },
+  { heading: 'Try it', items: projects.filter((p) => p.play && !p.sound) },
   { heading: 'Watch the trailer', items: projects.filter((p) => !p.play) },
+  { heading: 'Listen', items: projects.filter((p) => p.sound) }, // reine Sound-Projekte: "sound: true" im Kopf
 ];
 ---
-<Base wide backdrop={projects[0].image} scene={projects[0].scene} accent={projects[0].accent}>
+<Base wide scene="stars">
   <div class="intro">
     <h1>Hi, I'm Smel. I build game systems.</h1>
     <p class="muted">Systems &amp; gameplay designer working on different kinds of games. I ask myself: What does a game need so that players enjoy engaging with it?</p>
@@ -36,6 +39,10 @@ const groups = [
       ))}
     </nav>
     <div class="stage">
+      <article class="project" id="welcome" data-image="" data-scene="stars" data-accent="#c58cff">
+        <Welcome />
+        <p>Pick a project to start. Click or tap the picture to jump.</p>
+      </article>
       {projects.map((p) => (
         <article class="project" id={p.id} data-image={p.image} data-scene={p.scene} data-accent={p.accent}>
           <h3>{p.title}</h3>
@@ -57,9 +64,11 @@ const groups = [
   // Zeigt nur das gewählte Projekt. Ohne JavaScript stehen alle untereinander und die Liste springt hin.
   const picks = [...document.querySelectorAll<HTMLAnchorElement>('.pick')];
   const articles = [...document.querySelectorAll<HTMLElement>('.stage .project')];
+  let open: HTMLElement | undefined;
   const show = (id: string) => {
-    const target = articles.find((a) => a.id === id) ?? articles[0];
-    if (!target.hidden && articles.some((a) => a.hidden)) return; // ist schon offen
+    const target = articles.find((a) => a.id === id) ?? articles[0]; // ohne Auswahl: Startanimation
+    if (target === open) return;
+    open = target;
     document.dispatchEvent(new Event('stop-media'));
     document.dispatchEvent(new CustomEvent('scene', { detail: { ...target.dataset } }));
     articles.forEach((a) => { a.hidden = a !== target; });

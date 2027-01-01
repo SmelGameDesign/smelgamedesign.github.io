@@ -1,7 +1,8 @@
 ---
 layout: ../../layouts/Project.astro
-title: BarJazz – Adaptive Music for "Afterhours"
-short: BarJazz
+title: BarJazz Sound Simulation – Adaptive Music for "Afterhours"
+short: BarJazz Sound Simulation
+sound: true
 question: "How can AI support me with music, from plugins to melodies?"
 answer: "It works well when I explain exactly what I want: the mood, the instruments and where the timing feels wrong."
 summary: A sound simulation for "Afterhours", a bar game in Unreal Engine 5. There is no official gameplay yet, so a simulated bar shows how the adaptive jazz score reacts. Three game states, seamless loops and smooth transitions that never sound cut off.

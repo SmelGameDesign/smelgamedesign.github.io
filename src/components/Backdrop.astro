@@ -68,7 +68,8 @@ const { image = '', scene = 'stars' } = Astro.props;
     const s = (e as CustomEvent).detail;
     document.documentElement.style.setProperty('--accent', s.accent);
     const old = root.querySelectorAll('img');
-    if (old[old.length - 1]?.getAttribute('src') !== s.image) {
+    if (!s.image) old.forEach((o) => { o.classList.remove('on'); setTimeout(() => o.remove(), 900); });
+    else if (old[old.length - 1]?.getAttribute('src') !== s.image) {
       const img = new Image(); img.alt = ''; img.src = s.image; canvas.before(img);
       img.decode().catch(() => {}).then(() => requestAnimationFrame(() => { img.classList.add('on'); old.forEach((o) => { o.classList.remove('on'); setTimeout(() => o.remove(), 900); }); }));
     }
