@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/Project.astro
 title: Destiny of Weapons
-question: "How well does AI work with Unreal Engine 5, and how does it handle environments and 3D art?"
-answer: "AI built a whole environment for me with tilesets. Rigging and animation are the real challenge, and really unique characters still have to be modelled and rigged by hand."
+question: "How can AI support me in Unreal Engine 5, with environments and 3D art?"
+answer: "With its help I built a whole environment with tilesets. Rigging and animation are the real challenge, and really unique characters still have to be modelled and rigged by hand."
 summary: A third-person action RPG. Defeat an enemy and their weapon becomes yours, whether you like it or not. So the order in which you fight decides everything.
 role: Solo project. Game direction, combat rules, feature planning, art direction, feedback and approval (implementation, modelling and animation AI-assisted, character designs generated with Gemini)
 tools: Unreal Engine 5.8 (C++), Blender, Gemini (image generation), REAPER

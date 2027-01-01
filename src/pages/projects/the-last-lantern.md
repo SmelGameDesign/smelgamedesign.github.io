@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Project.astro
 title: The Last Lantern
-question: "How much can AI get out of Unreal Engine, in graphics and in performance?"
+question: "How far can I push graphics and performance in Unreal Engine with AI support?"
 answer: "The result surprised me: clean textures, and a lot of atmosphere from light, shadow and fog. It runs smoothly, but it is definitely more demanding."
 summary: A short exploration game. Carry the flame of the last burning lantern through a shrine forest at night, until the sun rises.
 role: Solo project. Direction, feedback and approval (code, models, scene, sound and film made in collaboration with Claude Code)

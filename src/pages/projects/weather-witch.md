@@ -1,9 +1,9 @@
 ---
 layout: ../../layouts/Project.astro
 title: Weather Witch
-question: "How well can AI build prototypes?"
+question: "How well can AI support me in building a prototype?"
 answer: "The basic mechanics went well. AI needed the most help with the art. Through iterations I could explain what I had in mind, and we worked it out step by step."
-summary: A pixel-art reaction game. A young witch walks through the forest at night, and you answer every change in the weather with the right spell. Coins from each run unlock cosmetic outfits from a gacha pool.
+summary: A pixel-art reaction game. A young witch walks through the forest, and you answer every change in the weather with the right spell. Coins from each run unlock cosmetic outfits from a gacha pool.
 role: Solo project. Game direction, concept, feature planning, bug analysis, systems design, balancing, sound design (implementation AI-assisted)
 tools: Godot 4.7 (GDScript), REAPER, Vital
 timeframe: December 2026 (about 6 hours)

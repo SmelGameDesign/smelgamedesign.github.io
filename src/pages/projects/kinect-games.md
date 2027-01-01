@@ -2,8 +2,8 @@
 layout: ../../layouts/Project.astro
 title: Kinect Games – Tempellauf & Weihnachtsrennen
 short: Kinect Games
-question: "Can I make Kinect games with AI?"
-answer: "Yes, both games run on the console. But motion control takes a lot of testing: how sensitively the game reacts, the background and the distance to the sensor."
+question: "How can AI support me in making Kinect games?"
+answer: "Both games run on the console. But motion control takes a lot of testing: how sensitively the game reacts, the background and the distance to the sensor."
 summary: Two Xbox One games you play with your whole body. Run, jump and duck through a temple, or sit down next to a friend and race with an invisible steering wheel.
 role: Solo project. Game direction, feature planning, testing on the console, feedback and bug analysis (implementation AI-assisted)
 tools: Unity 6 (C#), Xbox One with Kinect, Python

@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Project.astro
 title: The Glooming Clouds
-question: "Are more complex games possible with AI, with a card system, an inventory and a story mode?"
+question: "Can AI support me in making a more complex game, with a card system, an inventory and a story mode?"
 answer: "Yes, but the hardest part was a clear and consistent system. Fighting against the computer, I also kept noticing that the enemy cards were not well balanced, so it took many iterations."
 summary: A dark fantasy boss rush. Cards bend your dice, the higher number wins and deals its value as damage. Two acts, nine bosses, each with its own rule.
 role: Solo project. Game direction, feature planning, bug analysis, combat rules, story, systems design, balancing, art direction, voice recordings (implementation and asset processing AI-assisted, character art generated with Gemini)
