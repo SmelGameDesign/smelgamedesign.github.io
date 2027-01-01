@@ -173,18 +173,26 @@
     hero(glow);
   };
 
-  // Der Wanderer: helles Gesicht, Kapuze und Schal in der Farbe der Welt
+  // Der Wanderer (Entwurf von Smel): Kapuzenmantel in der Farbe der Welt, dunkler Saum, zwei flatternde Zipfel
   const hero = (c: number[]) => {
-    light(PX, y - 26, 120, c, .5);
+    light(PX, y - 32, 120, c, .5);
     const s = air ? Math.max(-.16, Math.min(.16, -vy / 2200)) : Math.sin(time * 18) * .035, walk = time * 9;
-    g.save(); g.translate(PX, y); g.rotate(air ? vy / 2600 : .05); g.scale(1.3 * (1 - s), 1.3 * (1 + s));
-    g.strokeStyle = rgb(c); g.lineWidth = 7; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(-8, -22); // Schal
-    for (let n = 1; n < 6; n++) g.lineTo(-8 - n * 8, -22 + Math.sin(time * 7 - n * .9) * n * 1.2 - (air ? vy / 130 * n * .5 : 0)); g.stroke();
-    g.fillStyle = '#2a2036'; for (const o of [0, Math.PI]) { const q = air ? .6 : Math.sin(walk + o); g.beginPath(); g.ellipse(q * 8, -3 - Math.max(0, Math.cos(walk + o)) * (air ? 0 : 5), 7, 4.5, 0, 0, TAU); g.fill(); }
-    g.fillStyle = rgb(c.map((v) => Math.round(v * .82))); // Mantel und Kapuze
-    g.beginPath(); g.moveTo(-17, -6); g.quadraticCurveTo(-24, -40, -4, -52); g.quadraticCurveTo(-12, -62, -22, -62); g.quadraticCurveTo(4, -70, 13, -48); g.quadraticCurveTo(22, -34, 17, -6); g.quadraticCurveTo(0, -1, -17, -6); g.fill();
-    g.fillStyle = '#fff4e2'; g.beginPath(); g.ellipse(6, -33, 11.5, 12, 0, 0, TAU); g.fill();
-    const blink = time % 3.7 < .12 ? .15 : 1; g.fillStyle = '#2a2036'; for (const x of [4, 12]) { g.beginPath(); g.ellipse(x, -34, 1.9, 3.4 * blink, 0, 0, TAU); g.fill(); }
+    const lift = air ? vy / JUMP : 0, sway = Math.sin(time * 6) * 1.2 - lift * 4; // Kapuzenspitze hebt sich beim Fallen
+    const coat = rgb(c.map((v) => Math.round(v * .84))), hem = rgb(c.map((v) => Math.round(v * .55)));
+    g.save(); g.translate(PX, y); g.rotate(air ? vy / 2600 : .03); g.scale(1.3 * (1 - s), 1.3 * (1 + s));
+    g.fillStyle = '#2a2036'; for (const o of [0, Math.PI]) { const q = air ? (o ? .7 : -.7) : Math.sin(walk + o); g.beginPath(); g.ellipse(1 + q * 9, -3.5 - Math.max(0, Math.cos(walk + o)) * (air ? 0 : 5), 7.2, 4.6, 0, 0, TAU); g.fill(); }
+    const tx = -24.7, ty = -64 + sway;
+    g.fillStyle = coat;
+    for (const [dir, len] of [[.64, 15], [-.53, 11.5]]) { // Zipfel
+      g.save(); g.translate(tx + 1, ty); g.rotate(dir + Math.sin(time * 9 + dir * 3) * .16 + lift * .6);
+      g.beginPath(); g.moveTo(1, 0); g.quadraticCurveTo(-len * .42, -len * .52, -len, 0); g.quadraticCurveTo(-len * .42, len * .52, 1, 0); g.fill(); g.restore();
+    }
+    g.beginPath(); g.moveTo(tx, ty - .6); // Mantel
+    g.bezierCurveTo(-13.5, -66 + sway * .6, -.5, -62.8, 8.4, -55.3); g.bezierCurveTo(14, -50.7, 16.5, -44.7, 17.7, -38.1); g.quadraticCurveTo(19.1, -27.4, 20.7, -10.4);
+    g.bezierCurveTo(14.4, -2.2, -11.2, -2.2, -23.3, -11.6); g.quadraticCurveTo(-18.1, -33.5, -16.5, -43.7); g.bezierCurveTo(-15.8, -50.2, -18.1, -57.2, tx, ty + .8); g.fill();
+    g.fillStyle = hem; g.beginPath(); g.moveTo(-22.3, -16.4); g.bezierCurveTo(-11.2, -7.7, 14.4, -7.7, 20.3, -15); g.lineTo(20.7, -10.4); g.bezierCurveTo(14.4, -2.2, -11.2, -2.2, -23.3, -11.6); g.fill();
+    g.fillStyle = '#fff4e2'; ball(4.7, -37.2, 11.3);
+    const blink = time % 3.7 < .12 ? .15 : 1; g.fillStyle = '#2a2036'; for (const x of [2.6, 10.7]) { g.beginPath(); g.ellipse(x, -38.1, 1.9, 3.2 * blink, 0, 0, TAU); g.fill(); }
     g.restore();
   };
 
